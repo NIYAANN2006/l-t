@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "courseId": "C1797429305880",
+    "instructorId": "I1797429166276",
+    "title": "Full Stack Development",
+    "category": "Programming",
+    "fee": 4000,
+    "capacity": 30,
+    "status": "active"
+  }
+]
