@@ -1,4 +1,6 @@
-# Course API Testing Report
+# L&T Course Management System – API Testing Report
+
+# Part 1: Course API Testing Report
 
 ## Project Information
 
@@ -71,5 +73,82 @@ The following additional checks were completed:
 A total of 21 Course API test cases were documented and tested, covering basic API functionality, filtering, input validation, event handling, and integration with Instructor and Review APIs.
 
 The tested scenarios produced the expected results, except for duplicate-course validation, which is not implemented in the current code.
+
+Postman screenshots, test results, and observations have been documented for review.
+
+---
+# Part 2: Enrollment API Testing Report
+
+## Project Information
+
+- **Project:** L&T Course Management System
+- **Module:** Enrollment API
+- **Role:** Enrollment API Testing and Business Logic Verification
+- **Tester:** Nanadana Rajeev
+- **Testing Tool:** Postman
+- **Backend:** Node.js and Express
+
+## 1. Objective
+
+To test the Enrollment APIs and verify enrollment creation, duplicate prevention, learner and course enrollment retrieval, progress updates, course completion, input validation, capacity checking, and event handling.
+
+## 2. API Test Cases
+
+| Test ID | Test Description | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| TC22 | Create enrollment with valid learner and course IDs | 201 Created | Enrollment created successfully | Passed |
+| TC23 | Create duplicate active enrollment | 400 Bad Request | Already enrolled in this course | Passed |
+| TC24 | Get enrollments by learner ID | 200 OK | Learner enrollments returned | Passed |
+| TC25 | Update enrollment progress to 50% | 200 OK | Progress updated successfully | Passed |
+| TC26 | Complete an active enrollment | 200 OK | Enrollment marked completed | Passed |
+| TC27 | Verify enrollment events | Events triggered | Learner enrolled and course completed messages displayed in terminal | Passed |
+| TC28 | Get enrollments by course ID | 200 OK | Course enrollments returned | Passed |
+| TC29 | Create enrollment with invalid learner ID | 404 Not Found | Learner not found | Passed |
+| TC30 | Create enrollment with invalid course ID | 404 Not Found | Course not found | Passed |
+| TC31 | Update progress to invalid value (120%) | 400 Bad Request | Invalid progress percentage | Passed |
+| TC32 | Complete an already completed enrollment | 400 Bad Request | Enrollment is not active | Passed |
+| TC33 | Verify completed enrollment | 200 OK | Progress 100%, status completed | Passed |
+| TC34 | Verify enrollment data storage | Data saved in JSON file | Enrollment data found in enrollments.json | Passed |
+| TC35 | Verify enrollment data consistency | Valid learner, course and enrollment references | Enrollment records matched the corresponding learner and course IDs | Passed |
+| TC36 | Create enrollment when course capacity is full | 400 Bad Request | Course is full | Passed |
+| TC37 | Create enrollment without courseId | 400 Bad Request | Bad Request | Passed |
+| TC38 | Create enrollment without learnerId | 400 Bad Request | Bad Request | Passed |
+
+## 3. Testing Environment
+
+- **API Base URL:** http://localhost:3000
+- **Tool:** Postman
+- **Operating System:** Windows
+- **Backend:** Node.js and Express
+
+## 4. Bugs and Observations
+
+### OBS01 – Invalid JSON Request Body
+
+- **Observation:** An initial request returned a 400 Bad Request because extra characters were present in the JSON body.
+- **Resolution:** Corrected the JSON request body and resent the request successfully.
+- **Status:** Resolved.
+
+## 5. Additional Verification
+
+The following additional checks were completed:
+
+- Verified that enrollment records are stored in `enrollments.json`.
+- Verified that progress updates are reflected in the stored enrollment data.
+- Verified that completed enrollments have progress set to 100% and status set to completed.
+- Verified that duplicate active enrollments are rejected.
+- Verified that invalid learner and course IDs are rejected.
+- Verified that `learnerEnrolled` and `courseCompleted` events are displayed in the terminal.
+- Verified that enrollment is rejected when the course reaches its capacity.
+- Verified that missing learnerId and courseId are rejected.
+- Verified that enrollment records refer to existing learner and course records.
+
+## 6. Conclusion
+
+A total of 17 Enrollment API test cases (TC22–TC38) were completed.
+
+The tests covered enrollment creation, duplicate prevention, retrieval by learner and course, progress updates, course completion, input validation, JSON data storage, course capacity checking, event handling, and data consistency.
+
+All tested scenarios produced the expected results.
 
 Postman screenshots, test results, and observations have been documented for review.
