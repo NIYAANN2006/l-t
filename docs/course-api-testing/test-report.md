@@ -53,11 +53,11 @@ To test the Course APIs and verify that they work correctly, validate input data
 ### OBS01 – Duplicate Course Validation
 
 - **API:** POST /api/courses
-- **Observation:** Duplicate-course validation is not present in the current Course API implementation.
-- **Expected Behaviour:** Duplicate courses should be prevented if duplicate validation is a project requirement.
-- **Actual Behaviour:** The current implementation does not check for duplicate course details.
-- **Status:** Not Implemented
-- **Reported to:** Member 4, if applicable.
+- **Observation:** Duplicate-course validation was not present in the original Course API implementation.
+- **Expected Behaviour:** Duplicate active courses for the same instructor should be rejected with `400 Bad Request`.
+- **Resolution (Member 4):** Added case-insensitive duplicate active course check per instructor in `routes/courseRoutes.js` returning `400 Bad Request` (`"Course already exists for this instructor"`). Verified in Member 4 test `CRS07`.
+- **Status:** Resolved (fixed during Member 4 integration).
+- **Reported to:** Member 4.
 
 ## 5. Additional Verification
 
@@ -103,10 +103,10 @@ To test the Enrollment APIs and verify enrollment creation, duplicate prevention
 | TC26 | Complete an active enrollment | 200 OK | Enrollment marked completed | Passed |
 | TC27 | Verify enrollment events | Events triggered | Learner enrolled and course completed messages displayed in terminal | Passed |
 | TC28 | Get enrollments by course ID | 200 OK | Course enrollments returned | Passed |
-| TC29 | Create enrollment with invalid learner ID | 404 Not Found | Learner not found | Passed |
-| TC30 | Create enrollment with invalid course ID | 404 Not Found | Course not found | Passed |
-| TC31 | Update progress to invalid value (120%) | 400 Bad Request | Invalid progress percentage | Passed |
-| TC32 | Complete an already completed enrollment | 400 Bad Request | Enrollment is not active | Passed |
+| TC29 | Create enrollment with invalid learner ID | 404 Not Found | Active learner not found | Passed |
+| TC30 | Create enrollment with invalid course ID | 404 Not Found | Active course not found | Passed |
+| TC31 | Update progress to invalid value (120%) | 400 Bad Request | Progress must be an integer between 0 and 100 | Passed |
+| TC32 | Complete an already completed enrollment | 400 Bad Request | Enrollment is already completed or inactive | Passed |
 | TC33 | Verify completed enrollment | 200 OK | Progress 100%, status completed | Passed |
 | TC34 | Verify enrollment data storage | Data saved in JSON file | Enrollment data found in enrollments.json | Passed |
 | TC35 | Verify enrollment data consistency | Valid learner, course and enrollment references | Enrollment records matched the corresponding learner and course IDs | Passed |
@@ -152,3 +152,8 @@ The tests covered enrollment creation, duplicate prevention, retrieval by learne
 All tested scenarios produced the expected results.
 
 Postman screenshots, test results, and observations have been documented for review.
+
+---
+# Part 3: Review API & Final Integration Report (Member 4)
+
+The Review API verification (`TC39–TC57`), full end-to-end automated test matrix (62/62 passed), event logs, `OBS01` resolution details, and demonstration guide are documented in [final-integration-report.md](../final-integration-report.md) and [review-api-documentation.md](../review-api-testing/review-api-documentation.md).

@@ -1,4 +1,4 @@
-﻿# L&T Course Management System
+# L&T Course Management System
 
 ## Project Overview
 
@@ -34,7 +34,7 @@ The application follows a modular backend structure, with separate route files f
 ## Main Modules
 
 ### 1. Course Management
-- Create new courses.
+- Create new courses (with duplicate active course prevention per instructor).
 - Retrieve all available courses.
 - Retrieve individual course details using course ID.
 - Filter courses by category.
@@ -91,14 +91,18 @@ The application runs on:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/learners` | Retrieve learners |
 | POST | `/api/learners` | Register a learner |
+| GET | `/api/learners/:id` | Retrieve a learner by ID |
 
 ### Enrollment APIs
 
-Enrollment-related endpoints are available under:
-
-`/api/enrollments`
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/enrollments` | Enroll a learner in a course |
+| GET | `/api/enrollments/learner/:learnerId` | Retrieve enrollments by learner ID |
+| GET | `/api/enrollments/course/:courseId` | Retrieve enrollments by course ID |
+| PATCH | `/api/enrollments/:id/progress` | Update enrollment progress (`0–99`) |
+| PATCH | `/api/enrollments/:id/complete` | Mark an enrollment as completed (`100%`) |
 
 ### Review APIs
 
@@ -133,9 +137,18 @@ l-t/
 │   └── storage.js
 │
 ├── docs/
-│   └── course-api-testing/
-│       ├── test-report.md
-│       └── screenshots/
+│   ├── final-integration-report.md
+│   ├── presentation-guide.md
+│   ├── course-api-testing/
+│   │   ├── course-api-documentation.md
+│   │   ├── enrollment-api-documentation.md
+│   │   ├── test-report.md
+│   │   └── screenshots/
+│   └── review-api-testing/
+│       └── review-api-documentation.md
+│
+├── postman/
+│   └── LnT_Course_Management_API.postman_collection.json
 │
 ├── server.js
 ├── package.json
@@ -209,11 +222,17 @@ The APIs are tested using Postman to verify:
 - Event handling.
 - Integration between modules.
 
-Course API testing documentation and screenshots are available in:
+Documentation, reports, and screenshots are available in:
 
-`docs/course-api-testing/`
+- `docs/course-api-testing/course-api-documentation.md` (Course API docs)
+- `docs/course-api-testing/enrollment-api-documentation.md` (Enrollment API docs)
+- `docs/review-api-testing/review-api-documentation.md` (Review API docs)
+- `docs/course-api-testing/test-report.md` (Course & Enrollment API test report + `TC01–TC38` screenshots)
+- `docs/final-integration-report.md` (Member 4 Review API, 62/62 end-to-end verification, events & demo guide)
+- `docs/presentation-guide.md` (Slide outline & live demo walkthrough)
+- `postman/LnT_Course_Management_API.postman_collection.json` (Importable Postman collection v2.1.0)
 
-The Excel test case tracker is available in `testcases.xlsx`.
+The Excel test case tracker (`testcases.xlsx`) covers all 57 test cases (`TC01–TC57`).
 
 ## Data Storage
 

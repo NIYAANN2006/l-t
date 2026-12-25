@@ -52,6 +52,20 @@ router.post("/", async (req, res) => {
             });
         }
 
+        // Prevent duplicate active course for the same instructor
+        const duplicate = courses.find(
+            c => c.instructorId === instructorId &&
+                 String(c.title).trim().toLowerCase() ===
+                 String(title).trim().toLowerCase() &&
+                 c.status === "active"
+        );
+
+        if (duplicate) {
+            return res.status(400).json({
+                message: "Course already exists for this instructor"
+            });
+        }
+
         const course = {
             courseId: "C" + Date.now(),
             instructorId,
